@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>LaterTray</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+        <div><h1>LaterTray</h1><span class="sub">Offline Read-Later Queue</span></div>
+      </div>
+      <button class="btn" id="diceBtn" title="Open a random unread pick">🎲 Surprise</button>
+    </header>
+
+    <section class="card col">
+      <div class="row">
+        <input class="input" id="whyInput" placeholder="Quick note (why save this?)">
+        <button class="btn btn-primary" id="saveBtn" style="white-space:nowrap">+ Stash</button>
+      </div>
+      <input class="input" id="tagInput" placeholder="Tags (comma-separated, e.g. dev, design)" style="font-size:12px;padding:6px 10px">
+      <div class="row" style="font-size:11.5px">
+        <label class="row" style="gap:6px;cursor:pointer">
+          <input type="checkbox" id="excerptToggle" checked>
+          <span>Save offline excerpt</span>
+        </label>
+        <label class="row" style="gap:6px;cursor:pointer">
+          <span>Auto-close tab</span>
+          <label class="switch"><input type="checkbox" id="autoCloseToggle"><span class="slider"></span></label>
+        </label>
+      </div>
+    </section>
+
+    <div class="row" style="gap:6px">
+      <input class="input" id="searchInp" placeholder="Search titles, notes, or tags...">
+      <button class="btn btn-ghost" id="resetFilterBtn" style="padding:6px 8px;font-size:11px;white-space:nowrap">Reset</button>
+    </div>
+
+    <div class="segmented" id="timeFilter">
+      <button class="seg-btn active" data-f="all">All</button>
+      <button class="seg-btn" data-f="fav">★ Favs</button>
+      <button class="seg-btn" data-f="quick">&lt;5m</button>
+      <button class="seg-btn" data-f="med">5–12m</button>
+      <button class="seg-btn" data-f="deep">12m+</button>
+      <button class="seg-btn" data-f="arch">Archive</button>
+    </div>
+
+    <div class="row-wrap" id="tagFilterBar" style="display:none"></div>
+
+    <div class="list" id="queueList" style="max-height:200px"></div>
+
+    <footer class="footer" style="flex-wrap:wrap;gap:6px">
+      <span class="tabular" id="countLbl">0 unread</span>
+      <div class="row-wrap" style="gap:3px">
+        <button class="btn btn-ghost" id="importBtn" style="padding:4px 7px;font-size:11px">Import</button>
+        <input type="file" id="importFileInp" accept=".json,.html,.htm" style="display:none">
+        <button class="btn btn-ghost" id="exportJsonBtn" style="padding:4px 7px;font-size:11px">JSON</button>
+        <button class="btn btn-ghost" id="exportBtn" style="padding:4px 7px;font-size:11px">MD</button>
+        <button class="btn btn-ghost" id="clearArchBtn" style="padding:4px 7px;font-size:11px">Clear Archive</button>
+        <button class="btn btn-ghost" id="clearAllBtn" style="padding:4px 7px;font-size:11px">Clear All</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Offline Reader Modal -->
+  <div class="lt-modal" id="readerModal">
+    <div class="lt-modal-card">
+      <div class="row">
+        <strong id="readerTitle" class="truncate" style="font-size:14px">Article Snapshot</strong>
+        <button class="btn btn-ghost" id="closeReaderBtn" style="padding:2px 8px">✕</button>
+      </div>
+      <div id="readerMeta" style="font-size:11px;color:var(--muted)"></div>
+      <div id="readerBody" class="lt-reader-body"></div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn btn-primary" id="readerOpenTabBtn">Open Original Tab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Edit Modal -->
+  <div class="lt-modal" id="editModal">
+    <div class="lt-modal-card">
+      <div class="row">
+        <strong style="font-size:13.5px">Edit Saved Item</strong>
+        <button class="btn btn-ghost" id="closeEditBtn" style="padding:2px 8px">✕</button>
+      </div>
+      <input class="input" id="editTitleInp" placeholder="Title">
+      <div class="row">
+        <input class="input" id="editTagsInp" placeholder="Tags (comma-separated)">
+        <input class="input tabular" id="editMinsInp" type="number" min="1" max="240" style="width:74px" title="Reading minutes">
+      </div>
+      <input class="input" id="editWhyInp" placeholder="Why save this?">
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="cancelEditBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveEditBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
