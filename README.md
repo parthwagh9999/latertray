@@ -6,6 +6,16 @@
 
 ![LaterTray Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Intention Reading Tray | 2. Estimated Read Time Queue |
+| :---: | :---: |
+| ![1. Intention Reading Tray](docs/01-overview.png)<br>_Prompt for why you are saving a page plus tag pills._ | ![2. Estimated Read Time Queue](docs/02-action.png)<br>_Displays saved items with read-time minutes and tags._ |
+
+| 3. Favorites & Smart Filters | 4. Random Pick, Export & Reset |
+| :---: | :---: |
+| ![3. Favorites & Smart Filters](docs/03-controls.png)<br>_Filter by starred favorites, quick 5m reads, or archive._ | ![4. Random Pick, Export & Reset](docs/04-result.png)<br>_Roll a surprise pick, export MD/JSON, or reset filters._ |
+
 ## Overview
 Save articles in one click into a time-filtered local reading queue so tabs stop piling up. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -55,6 +65,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
